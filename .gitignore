@@ -1,0 +1,7 @@
+sensor_app/build/
+sensor_app/.dart_tool/
+sensor_app/ios/Pods/
+sensor_app/ios/.symlinks/
+*.csv
+__pycache__/
+.DS_Store

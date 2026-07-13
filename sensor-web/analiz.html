@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Değişim Analizi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h1><span>🌿</span> Sensör Paneli</h1>
+    <div class="nav-links">
+      <a href="index.html">Panel</a>
+      <a href="gecmis.html">Geçmiş</a>
+      <a href="analiz.html" class="aktif">Analiz</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="baslik-satir">
+      <h2>Dakikadaki Değişim</h2>
+      <button class="btn-yenile" onclick="analizYukle()">🔄 Yenile</button>
+    </div>
+
+    <div class="kartlar" id="analiz-kartlar">
+      <div class="kart"><div class="etiket">Yükleniyor...</div></div>
+    </div>
+
+    <p style="color:var(--gri); font-size:14px;">İlk ve son kayıt arasındaki dakikalık ortalama değişim hesaplanır.</p>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/analiz.js"></script>
+</body>
+</html>

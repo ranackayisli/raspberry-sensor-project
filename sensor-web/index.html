@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensör Paneli</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <h1><span>🌿</span> Sensör Paneli</h1>
+    <div class="nav-links">
+      <a href="index.html" class="aktif">Panel</a>
+      <a href="gecmis.html">Geçmiş</a>
+      <a href="analiz.html">Analiz</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="baslik-satir">
+      <h2>Canlı Değerler</h2>
+      <button class="btn-yenile" onclick="yenile()">🔄 Yenile</button>
+    </div>
+
+    <div class="kartlar">
+      <div class="kart" id="kart-durum">
+        <div class="etiket">Sistem Durumu</div>
+        <div class="deger" id="durum">-</div>
+      </div>
+    <div class="grafik-kutu">
+      <h3>Servo Kontrolü</h3>
+      <p style="color:var(--gri); font-size:14px; margin-bottom:12px;">
+        Açı: <strong id="aci-degeri" style="color:var(--yesil); font-size:18px;">0</strong>°
+      </p>
+      <input type="range" id="servo-slider" min="0" max="180" value="0"
+             style="width:100%; accent-color: var(--yesil);">
+      <div style="display:flex; justify-content:space-between; color:var(--gri); font-size:13px; margin-top:6px;">
+        <span>0°</span><span>90°</span><span>180°</span>
+      </div>
+      <button class="btn-yenile" style="margin-top:16px;" onclick="servoGonder()">Servoyu Döndür</button>
+    </div>
+      <div class="kart">
+        <div class="etiket">Mesafe</div>
+        <div class="deger"><span id="mesafe">-</span> <span class="birim">cm</span></div>
+      </div>
+      <div class="kart">
+        <div class="etiket">Sıcaklık</div>
+        <div class="deger"><span id="sicaklik">-</span> <span class="birim">°C</span></div>
+      </div>
+      <div class="kart">
+        <div class="etiket">Basınç</div>
+        <div class="deger"><span id="basinc">-</span> <span class="birim">hPa</span></div>
+      </div>
+    </div>
+
+    <div class="grafik-kutu">
+      <h3>Değerlerin Değişimi</h3>
+      <canvas id="grafik" height="100"></canvas>
+    </div>
+
+    <p style="color:var(--gri); font-size:14px;">Son güncelleme: <span id="zaman">-</span></p>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
